@@ -10,9 +10,15 @@ This repo is the full archive — every project featured, with its GitHub link a
 
 ### 🔥 Latest 7
 
-[![Claude-BugHunter](https://img.shields.io/static/v1?label=&message=Claude-BugHunter&color=191E23&logo=github&style=for-the-badge)](https://github.com/elementalsouls/Claude-BugHunter) [![last30days-skill](https://img.shields.io/static/v1?label=&message=last30days-skill&color=191E23&logo=github&style=for-the-badge)](https://github.com/mvanhorn/last30days-skill) [![unslop](https://img.shields.io/static/v1?label=&message=unslop&color=191E23&logo=github&style=for-the-badge)](https://github.com/heydamir/unslop) [![t3code](https://img.shields.io/static/v1?label=&message=t3code&color=191E23&logo=github&style=for-the-badge)](https://github.com/pingdotgg/t3code) [![gpu-unlock](https://img.shields.io/static/v1?label=&message=gpu-unlock&color=191E23&logo=github&style=for-the-badge)](https://github.com/Zagitta/gpu-unlock) [![superpowers](https://img.shields.io/static/v1?label=&message=superpowers&color=191E23&logo=github&style=for-the-badge)](https://github.com/obra/superpowers) [![rakazo](https://img.shields.io/static/v1?label=&message=rakazo&color=191E23&logo=github&style=for-the-badge)](https://github.com/elie222/rakazo)
+[![f-ck_data_brokers](https://img.shields.io/static/v1?label=&message=f-ck_data_brokers&color=191E23&logo=github&style=for-the-badge)](https://github.com/gary23w/f-ck_data_brokers) [![Claude-BugHunter](https://img.shields.io/static/v1?label=&message=Claude-BugHunter&color=191E23&logo=github&style=for-the-badge)](https://github.com/elementalsouls/Claude-BugHunter) [![last30days-skill](https://img.shields.io/static/v1?label=&message=last30days-skill&color=191E23&logo=github&style=for-the-badge)](https://github.com/mvanhorn/last30days-skill) [![unslop](https://img.shields.io/static/v1?label=&message=unslop&color=191E23&logo=github&style=for-the-badge)](https://github.com/heydamir/unslop) [![t3code](https://img.shields.io/static/v1?label=&message=t3code&color=191E23&logo=github&style=for-the-badge)](https://github.com/pingdotgg/t3code) [![gpu-unlock](https://img.shields.io/static/v1?label=&message=gpu-unlock&color=191E23&logo=github&style=for-the-badge)](https://github.com/Zagitta/gpu-unlock) [![superpowers](https://img.shields.io/static/v1?label=&message=superpowers&color=191E23&logo=github&style=for-the-badge)](https://github.com/obra/superpowers)
 
 ---
+
+## December 2026
+
+| Date | Repository | What it is | Post |
+|---|---|---|---|
+| Dec 1 | [gary23w/f-ck_data_brokers](https://github.com/gary23w/f-ck_data_brokers) | One Python file, no dependencies, that makes data brokers delete you — pulls the list of 600+ registered brokers, writes each a legal deletion letter quoting the law where you live (CCPA, GDPR, PIPEDA, Quebec Law 25), translates their excuses, refuses their ID demands and chases the quiet ones (3,534 stars · 352 forks · MIT) | [Instagram](https://www.instagram.com/reel/DgaxzkeuQMo/) |
 
 ## November 2026
 
