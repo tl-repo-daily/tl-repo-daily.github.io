@@ -18,6 +18,7 @@ This repo is the full archive — every project featured, with its GitHub link a
 
 | Date | Repository | What it is | Post |
 |---|---|---|---|
+| Dec 2 | [cathrynlavery/diagram-design](https://github.com/cathrynlavery/diagram-design) | An Agent Skill that turns a plain-words description into an editorial diagram — picks from 54 types, states its plan, and writes one self-contained HTML + SVG file, no build step, no JavaScript; imports and redraws Mermaid, PlantUML, draw.io and Excalidraw (77,754 stars · 5,422 forks · MIT) | [Instagram](https://www.instagram.com/reel/DgdStdRzAUd/) |
 | Dec 1 | [gary23w/f-ck_data_brokers](https://github.com/gary23w/f-ck_data_brokers) | One Python file, no dependencies, that makes data brokers delete you — pulls the list of 600+ registered brokers, writes each a legal deletion letter quoting the law where you live (CCPA, GDPR, PIPEDA, Quebec Law 25), translates their excuses, refuses their ID demands and chases the quiet ones (3,534 stars · 352 forks · MIT) | [Instagram](https://www.instagram.com/reel/DgaxzkeuQMo/) |
 
 ## November 2026
@@ -68,4 +69,4 @@ This repo is the full archive — every project featured, with its GitHub link a
 
 ---
 
-*31 projects featured so far. A new one lands every day on [@tl.repo.daily](https://www.instagram.com/tl.repo.daily) and gets added here.*
+*32 projects featured so far. A new one lands every day on [@tl.repo.daily](https://www.instagram.com/tl.repo.daily) and gets added here.*
