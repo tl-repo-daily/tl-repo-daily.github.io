@@ -2,7 +2,7 @@
 """Build the static GitHub Pages archive from README.md.
 
 README.md stays the single source of truth. Run this after adding a daily
-row, then commit README.md and docs/ together.
+row, then commit README.md and index.html together.
 """
 from __future__ import annotations
 
@@ -14,7 +14,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 README = ROOT / "README.md"
-DOCS = ROOT / "docs"
+DOCS = ROOT  # user site: GitHub Pages publishes the repo root
 
 LINK_RE = re.compile(r"\[([^\]]+)\]\((https?://[^)]+)\)")
 
@@ -137,7 +137,6 @@ def build() -> None:
     counts = Counter(p["category"] for p in projects)
     DOCS.mkdir(exist_ok=True)
     (DOCS / "assets").mkdir(exist_ok=True)
-    shutil.copy2(ROOT / "assets" / "mascot.png", DOCS / "assets" / "mascot.png")
     (DOCS / ".nojekyll").write_text("", encoding="utf-8")
 
     filters = [f'<button class="filter active" data-filter="">All <b>{len(projects)}</b></button>']
@@ -200,7 +199,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{{outline:2px solid var(
 <body><div class="wrap">
 <header>
   <div class="identity"><img src="assets/mascot.png" alt="tl.repo.daily mascot"><div><strong>tl.repo.daily</strong><span>{len(projects)} repositories archived · {esc(latest_date)}</span></div></div>
-  <nav><a href="https://www.instagram.com/tl.repo.daily/">◎ @tl.repo.daily</a><a href="https://github.com/tl-repo-daily/tl.repo.daily">GitHub Archive ↗</a><button id="theme" type="button">Dark</button></nav>
+  <nav><a href="https://www.instagram.com/tl.repo.daily/">◎ @tl.repo.daily</a><a href="https://github.com/tl-repo-daily/tl-repo-daily.github.io">GitHub Archive ↗</a><button id="theme" type="button">Dark</button></nav>
 </header>
 <main>
   <section class="hero">
@@ -216,7 +215,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{{outline:2px solid var(
   {''.join(sections)}
   <p class="empty" id="empty">No repository matches that filter yet.</p>
 </main>
-<footer><span>Human-curated. One useful repo at a time.</span><span><a href="https://www.instagram.com/tl.repo.daily/">Instagram</a> · <a href="https://github.com/tl-repo-daily/tl.repo.daily">Archive source</a></span></footer>
+<footer><span>Human-curated. One useful repo at a time.</span><span><a href="https://www.instagram.com/tl.repo.daily/">Instagram</a> · <a href="https://github.com/tl-repo-daily/tl-repo-daily.github.io">Archive source</a></span></footer>
 </div>
 <script>
 const rows=[...document.querySelectorAll('.row')],sections=[...document.querySelectorAll('.month')],search=document.querySelector('#search'),empty=document.querySelector('#empty');
@@ -232,7 +231,7 @@ paintStars();filter();
 </script></body></html>
 '''
     (DOCS / "index.html").write_text(page, encoding="utf-8")
-    print(f"Built docs/index.html with {len(projects)} projects; latest {latest['full_name']}; categories {dict(counts)}")
+    print(f"Built index.html with {len(projects)} projects; latest {latest['full_name']}; categories {dict(counts)}")
 
 
 if __name__ == "__main__":
