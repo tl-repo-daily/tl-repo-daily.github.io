@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>tl.repo.daily — Daily Highlights</title>
+<meta name="description" content="One open-source repository a day, curated for builders. AI agents, developer tools, self-hosted infrastructure, and local ML systems.">
+<link rel="icon" href="assets/mascot.png">
+<style>
+:root{--bg:#101318;--surface:#171b22;--surface2:#1b2029;--cream:#f1eee5;--muted:#a6abb5;--faint:#747c89;--line:#2a303b;--green:#8fe6a8;--green2:#3ed97e;--gold:#f2cf7e;--ink:#0b1710}
+html[data-theme=light]{--bg:#f4f1e8;--surface:#fffdf7;--surface2:#ece7da;--cream:#1c2028;--muted:#555d69;--faint:#7a818c;--line:#d8d0bf;--green:#177a43;--green2:#58c985;--gold:#9a6a00;--ink:#07130c}
+*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--cream);font:15px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+a{color:inherit} .wrap{width:min(1180px,100% - 40px);margin:auto}
+header{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:24px 0;border-bottom:1px solid var(--line)}
+.identity{display:flex;align-items:center;gap:13px;min-width:0} .identity img{width:48px;height:48px;object-fit:cover;border-radius:12px;border:1px solid var(--line)}
+.identity strong{display:block;font-size:19px;letter-spacing:-.02em} .identity span{display:block;color:var(--muted);font-size:12px}
+nav{display:flex;align-items:center;gap:22px;font-size:13px;white-space:nowrap} nav a{text-decoration:none;color:var(--muted)} nav a:hover{color:var(--cream)}
+#theme{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:999px;padding:5px 11px;cursor:pointer}
+.hero{padding:58px 0 38px} h1{font:600 clamp(34px,5vw,54px)/1.08 Georgia,"Times New Roman",serif;letter-spacing:-.025em;margin:0 0 16px;max-width:980px}
+.hero p{color:var(--muted);font-size:17px;margin:0 0 7px} .hero .save-line{color:var(--green);font-size:14px}
+.controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:12px 0}
+.search{position:relative;flex:1 1 310px;max-width:430px} .search input{width:100%;height:38px;border:1px solid var(--line);border-radius:9px;background:var(--surface);color:var(--cream);padding:0 38px 0 36px;font:inherit;font-size:13px}
+.search:before{content:"⌕";position:absolute;left:13px;top:5px;color:var(--faint);font-size:19px} kbd{position:absolute;right:9px;top:8px;border:1px solid var(--line);border-radius:5px;padding:0 6px;color:var(--faint);font-size:11px}
+.filter{height:34px;border:1px solid var(--line);background:var(--surface);color:var(--cream);border-radius:999px;padding:0 13px;cursor:pointer;font:inherit;font-size:12px}
+.filter b{color:var(--faint);font-weight:500;margin-left:4px} .filter.active{background:var(--green);border-color:var(--green);color:var(--ink);font-weight:700} .filter.active b{color:var(--ink)} .gold{color:var(--gold)}
+.latest{display:flex;align-items:center;gap:7px;flex-wrap:wrap;color:var(--muted);font-size:12px;padding:8px 0 26px}
+.latest a{text-decoration:none;border:1px solid var(--line);background:var(--surface);border-radius:6px;padding:3px 8px;color:var(--muted)} .latest a:hover{color:var(--gold);border-color:var(--gold)}
+.month{border:1px solid var(--line);border-radius:13px;overflow:hidden;margin:0 0 24px;background:var(--surface)}
+.month h2{font-size:14px;margin:0;padding:15px 18px;background:var(--surface2);border-bottom:1px solid var(--line)} .month h2 span{color:var(--muted);font-weight:500}
+.row{display:grid;grid-template-columns:62px 28px 285px minmax(0,1fr) 88px;gap:14px;align-items:start;padding:17px 18px;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0} .row[hidden],.month[hidden]{display:none} time{color:var(--muted);font-size:12px;padding-top:2px;white-space:nowrap}
+.star{border:0;background:none;color:var(--muted);font-size:19px;line-height:1;cursor:pointer;padding:0} .star.saved{color:var(--gold)}
+.repo>a{color:var(--gold);font-weight:700;text-decoration:none;overflow-wrap:anywhere} .repo>a:hover{text-decoration:underline}
+.stats{color:var(--muted);font-size:11px;margin:3px 0 7px} .tag{display:inline-block;color:var(--green);border:1px solid color-mix(in srgb,var(--green) 35%,transparent);border-radius:999px;padding:1px 8px;font-size:10px;margin-top:5px}
+.description{margin:0;color:var(--muted);font-size:13px;line-height:1.55} .post{color:var(--green);font-size:12px;text-decoration:none;white-space:nowrap;text-align:right}
+.empty{display:none;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:13px;padding:38px;margin-bottom:30px}
+footer{display:flex;justify-content:space-between;gap:20px;color:var(--faint);font-size:12px;border-top:1px solid var(--line);padding:24px 0 40px} footer a{color:var(--gold)}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media(max-width:850px){.row{grid-template-columns:54px 26px minmax(0,1fr) 80px} .description{grid-column:3/5} .post{grid-column:4;grid-row:1}}
+@media(max-width:600px){.wrap{width:calc(100% - 24px)} header{align-items:flex-start} nav{gap:12px} nav a:first-child{display:none} .hero{padding:38px 0 26px} .search{max-width:none;flex-basis:100%} .row{grid-template-columns:48px 24px minmax(0,1fr);gap:10px;padding:16px 14px} .description{grid-column:3} .post{grid-column:3;grid-row:auto;text-align:left} footer{flex-direction:column}}
+</style>
+</head>
+<body><div class="wrap">
+<header>
+  <div class="identity"><img src="assets/mascot.png" alt="tl.repo.daily mascot"><div><strong>tl.repo.daily</strong><span>45 repositories archived · Dec 9, 2026</span></div></div>
+  <nav><a href="https://www.instagram.com/tl.repo.daily/">◎ @tl.repo.daily</a><a href="https://github.com/tl-repo-daily/tl.repo.daily">GitHub Archive ↗</a><button id="theme" type="button">Dark</button></nav>
+</header>
+<main>
+  <section class="hero">
+    <h1>One open-source repository a day, curated for builders.</h1>
+    <p>AI agents, developer tools, self-hosted infrastructure, and local ML systems.</p>
+    <p class="save-line">Star the ones you will actually use — saved locally.</p>
+  </section>
+  <div class="controls">
+    <label class="search"><input id="search" type="search" placeholder="Filter by repository, tool, or problem…" autocomplete="off"><kbd>/</kbd></label>
+    <button class="filter active" data-filter="">All <b>45</b></button><button class="filter" data-filter="AI Agents">AI Agents <b>18</b></button><button class="filter" data-filter="Rust &amp; Systems">Rust &amp; Systems <b>7</b></button><button class="filter" data-filter="Self-Hosted">Self-Hosted <b>9</b></button><button class="filter" data-filter="Dev Tools">Dev Tools <b>7</b></button><button class="filter" data-filter="Privacy &amp; Media">Privacy &amp; Media <b>4</b></button><button class="filter" data-filter="__saved">Saved <span class="gold">★</span> <b id="saved-count">0</b></button>
+  </div>
+  <div class="latest"><span>Latest 7:</span><a href="https://github.com/pierridotite/mobile-agent-testers">mobile-agent-testers</a><a href="https://github.com/erkamyaman/rust-anything">rust-anything</a><a href="https://github.com/anefzaoui/misterdownloadmanager">misterdownloadmanager</a><a href="https://github.com/Gathin23/cleanyourtv">cleanyourtv</a><a href="https://github.com/EL4CTEO/fast-anything">fast-anything</a><a href="https://github.com/wrong-nebula/forma">forma</a><a href="https://github.com/zhouxiaoka/autoclip">autoclip</a></div>
+  <section class="month" data-month="December 2026">
+<h2>December 2026 <span>— 9 projects</span></h2>
+<article class="row" data-category="AI Agents" data-repo="pierridotite/mobile-agent-testers" data-search="pierridotite/mobile-agent-testers 20 ai testers on 20 different phones, in parallel on github&#x27;s free runners — each a claude code agent with its own ios simulator or android emulator, playing a persona (iphone se in swedish at the largest text size, pixel at 200%, arabic right-to-left), exploring your app like a new user and writing bug reports with screenshots; you pay only the model, $0.15–$0.55 per phone dec 9 december 2026 ai agents 4,166 ★ · 487 forks · mit">
+  <time>Dec 9</time>
+  <button class="star" type="button" aria-label="Save pierridotite/mobile-agent-testers" aria-pressed="false">☆</button>
+  <div class="repo"><a href="https://github.com/pierridotite/mobile-agent-testers">pierridotite/mobile-agent-testers</a><p class="stats">4,166 ★ · 487 forks · MIT</p><span class="tag">AI Agents</span></div>
+  <p class="description">20 AI testers on 20 different phones, in parallel on GitHub&#x27;s free runners — each a Claude Code agent with its own iOS Simulator or Android emulator, playing a persona (iPhone SE in Swedish at the largest text size, Pixel at 200%, Arabic right-to-left), exploring your app like a new user and writing bug reports with screenshots; you pay only the model, $0.15–$0.55 per phone</p>
+  <a class="post" href="https://www.instagram.com/reel/Dgu46wuOFqC/">Instagram ↗</a>
+</article>
+<article class="row" data-category="Rust &amp; Systems" data-repo="erkamyaman/rust-anything" data-search="erkamyaman/rust-anything port your app to rust with your coding agent, one function at a time — it records the original’s behavior first and a gate passes only when every recorded case matches; checked on real code (prettier 17,224/17,224 byte-identical, ffmpeg libavutil 226,447/226,447 calls) dec 8 december 2026 rust &amp; systems 15,155 ★ · 1,289 forks · mit">
+  <time>Dec 8</time>
+  <button class="star" type="button" aria-label="Save erkamyaman/rust-anything" aria-pressed="false">☆</button>
+  <div class="repo"><a href="https://github.com/erkamyaman/rust-anything">erkamyaman/rust-anything</a><p class="stats">15,155 ★ · 1,289 forks · MIT</p><span class="tag">Rust &amp; Systems</span></div>
+  <p class="description">Port your app to Rust with your coding agent, one function at a time — it records the original’s behavior first and a gate passes only when every recorded case matches; checked on real code (Prettier 17,224/17,224 byte-identical, ffmpeg libavutil 226,447/226,447 calls)</p>
+  <a class="post" href="https://www.instagram.com/reel/DgsUaaouFAI/">Instagram ↗</a>
+</article>
+<article class="row" data-category="Rust &amp; Systems" data-repo="anefzaoui/misterdownloadmanager" data-search="anefzaoui/misterdownloadmanager the download-manager classic, rebuilt: a clean-room manager in pure rust with the idm window you know — catches downloads from chrome or firefox, fetches file parts in parallel, resumes after crashes and dropped connections, free forever with no ads or nag screens dec 7 december 2026 rust &amp; systems 22,115 ★ · 1,894 forks · gpl-3.0">
+  <time>Dec 7</time>
+  <button class="star" type="button" aria-label="Save anefzaoui/misterdownloadmanager" aria-pressed="false">☆</button>
+  <div class="repo"><a href="https://github.com/anefzaoui/misterdownloadmanager">anefzaoui/misterdownloadmanager</a><p class="stats">22,115 ★ · 1,894 forks · GPL-3.0</p><span class="tag">Rust &amp; Systems</span></div>
+  <p class="description">The download-manager classic, rebuilt: a clean-room manager in pure Rust with the IDM window you know — catches downloads from Chrome or Firefox, fetches file parts in parallel, resumes after crashes and dropped connections, free forever with no ads or nag screens</p>
+  <a class="post" href="https://www.instagram.com/reel/DgpwkacsUcZ/">Instagram ↗</a>
+</article>
+<article class="row" data-category="Privacy &amp; Media" data-repo="Gathin23/cleanyourtv" data-search="gathin23/cleanyourtv your tv, minus the ads: connects to any android tv or google tv over wi-fi, backs everything up, then disables the telemetry, ad services and preloaded junk (nothing uninstalled, one-line restore) and installs a tiny 575 kb launcher as a clean, apple tv-style home screen dec 6 december 2026 privacy &amp; media 63,438 ★ · 8,420 forks · mit">
+  <time>Dec 6</time>
+  <button class="star" type="button" aria-label="Save Gathin23/cleanyourtv" aria-pressed="false">☆</button>
+  <div class="repo"><a href="https://github.com/Gathin23/cleanyourtv">Gathin23/cleanyourtv</a><p class="stats">63,438 ★ · 8,420 forks · MIT</p><span class="tag">Privacy &amp; Media</span></div>
+  <p class="description">Your TV, minus the ads: connects to any Android TV or Google TV over Wi-Fi, backs everything up, then disables the telemetry, ad services and preloaded junk (nothing uninstalled, one-line restore) and installs a tiny 575 KB launcher as a clean, Apple TV-style home screen</p>
+  <a class="post" href="https://www.instagram.com/reel/DgnDtUouJtl/">Instagram ↗</a>
+</article>
+<article class="row" data-category="Rust &amp; Systems" data-repo="EL4CTEO/fast-anything" data-search="el4cteo/fast-anything don&#x27;t rewrite your app in rust — rewrite the 5% that&#x27;s slow: it profiles your app, ranks functions by time, records real calls to the hot ones and has your coding agent port only those to rust, proven by replaying the recorded calls; reversible, one function at a time dec 5 december 2026 rust &amp; systems 6,587 ★ · 516 forks · mit | apache-2.0">
+  <time>Dec 5</time>
+  <button class="star" type="button" aria-label="Save EL4CTEO/fast-anything" aria-pressed="false">☆</button>
+  <div class="repo"><a href="https://github.com/EL4CTEO/fast-anything">EL4CTEO/fast-anything</a><p class="stats">6,587 ★ · 516 forks · MIT | Apache-2.0</p><span class="tag">Rust &amp; Systems</span></div>
+  <p class="description">Don&#x27;t rewrite your app in Rust — rewrite the 5% that&#x27;s slow: it profiles your app, ranks functions by time, records real calls to the hot ones and has your coding agent port only those to Rust, proven by replaying the recorded calls; reversible, one function at a time</p>
+  <a class="post" href="https://www.instagram.com/reel/DgklKN0OC4u/">Instagram ↗</a>
+</article>
+<article class="row" data-category="AI Agents" data-repo="wrong-nebula/forma" data-search="wrong-nebula/forma a pure-rust headless 3d modeling engine built for ai agents — one ~1.7 mb binary with a cli, wasm and an mcp server of just 4 tools; agents model in a declarative pipe language with strict manifold, verified-watertight output dec 4 december 2026 ai agents 7,417 ★ · 605 forks · gpl-3.0">
+  <time>Dec 4</time>
+  <button class="star" type="button" aria-label="Save wrong-nebula/forma" aria-pressed="false">☆</button>
+  <div class="repo"><a href="https://github.com/wrong-nebula/forma">wrong-nebula/forma</a><p class="stats">7,417 ★ · 605 forks · GPL-3.0</p><span class="tag">AI Agents</span></div>
+  <p class="description">A pure-Rust headless 3D modeling engine built for AI agents — one ~1.7 MB binary with a CLI, WASM and an MCP server of just 4 tools; agents model in a declarative pipe language with strict manifold, verified-watertight output</p>
+  <a class="post" href="https://www.instagram.com/reel/Dgif0_fJXse/">Instagram ↗</a>
+</article>
+<article class="row" data-category="Privacy &amp; Media" data-repo="zhouxiaoka/autoclip" data-search="zhouxiaoka/autoclip the open-source opusclip alternative — a local desktop app that turns a link, a local video or a live-stream replay into ready-to-post vertical clips: finds the best moments, tracks the speaker, reframes, burns captions, generates covers and titles; byok or 100% offline, with an mcp server dec 3 december 2026 privacy &amp; media 21,471 ★ · 2,979 forks · mit">
+  <time>Dec 3</time>
+  <button class="star" type="button" aria-label="Save zhouxiaoka/autoclip" aria-pressed="false">☆</button>
+  <div class="repo"><a href="https://github.com/zhouxiaoka/autoclip">zhouxiaoka/autoclip</a><p class="stats">21,471 ★ · 2,979 forks · MIT</p><span class="tag">Privacy &amp; Media</span></div>
+  <p class="description">The open-source OpusClip alternative — a local desktop app that turns a link, a local video or a live-stream replay into ready-to-post vertical clips: finds the best moments, tracks the speaker, reframes, burns captions, generates covers and titles; BYOK or 100% offline, with an MCP server</p>
+  <a class="post" href="https://www.instagram.com/reel/DgfnzxSsqic/">Instagram ↗</a>
+</article>
+<article class="row" data-category="AI Agents" data-repo="cathrynlavery/diagram-design" data-search="cathrynlavery/diagram-design an agent skill that turns a plain-words description into an editorial diagram — picks from 54 types, states its plan, and writes one self-contained html + svg file, no build step, no javascript; imports and redraws mermaid, plantuml, draw.io and excalidraw dec 2 december 2026 ai agents 77,754 ★ · 5,422 forks · mit">
+  <time>Dec 2</time>
+  <button class="star" type="button" aria-label="Save cathrynlavery/diagram-design" aria-pressed="false">☆</button>
+  <div class="repo"><a href="https://github.com/cathrynlavery/diagram-design">cathrynlavery/diagram-design</a><p class="stats">77,754 ★ · 5,422 forks · MIT</p><span class="tag">AI Agents</span></div>
+  <p class="description">An Agent Skill that turns a plain-words description into an editorial diagram — picks from 54 types, states its plan, and writes one self-contained HTML + SVG file, no build step, no JavaScript; imports and redraws Mermaid, PlantUML, draw.io and Excalidraw</p>
+  <a class="post" href="https://www.instagram.com/reel/DgdStdRzAUd/">Instagram ↗</a>
+</article>
+<article class="row" data-category="Privacy &amp; Media" data-repo="gary23w/f-ck_data_brokers" data-search="gary23w/f-ck_data_brokers one python file, no dependencies, that makes data brokers delete you — pulls the list of 600+ registered brokers, writes each a legal deletion letter quoting the law where you live (ccpa, gdpr, pipeda, quebec law 25), translates their excuses, refuses their id demands and chases the quiet ones dec 1 december 2026 privacy &amp; media 3,534 ★ · 352 forks · mit">
+  <time>Dec 1</time>
+  <button class="star" type="button" aria-label="Save gary23w/f-ck_data_brokers" aria-pressed="false">☆</button>
+  <div class="repo"><a href="https://github.com/gary23w/f-ck_data_brokers">gary23w/f-ck_data_brokers</a><p class="stats">3,534 ★ · 352 forks · MIT</p><span class="tag">Privacy &amp; Media</span></div>
+  <p class="description">One Python file, no dependencies, that makes data brokers delete you — pulls the list of 600+ registered brokers, writes each a legal deletion letter quoting the law where you live (CCPA, GDPR, PIPEDA, Quebec Law 25), translates their excuses, refuses their ID demands and chases the quiet ones</p>
+  <a class="post" href="https://www.instagram.com/reel/DgaxzkeuQMo/">Instagram ↗</a>
+</article>
+</section><section class="month" data-month="November 2026">
+<h2>November 2026 <span>— 27 projects</span></h2>
+<article class="row" data-category="AI Agents" data-repo="elementalsouls/Claude-BugHunter" data-search="elementalsouls/claude-bughunter a claude code skill bundle for bug hunting and red-team work — 85 skills, 16 slash commands, 681 disclosed-report patterns across 24 vulnerability classes nov 30 november 2026 ai agents ">
+  <time>Nov 30</time>
+  <button class="star" type="button" aria-label="Save elementalsouls/Claude-BugHunter" aria-pressed="false">☆</button>
+  <div class="repo"><a href="https://github.com/elementalsouls/Claude-BugHunter">elementalsouls/Claude-BugHunter</a><span class="tag">AI Agents</span></div>
+  <p class="description">A Claude Code skill bundle for bug hunting and red-team work — 85 skills, 16 slash commands, 681 disclosed-report patterns across 24 vulnerability classes</p>
+  <a class="post" href="https://www.instagram.com/reel/DgX6pEyO7MT/">Instagram ↗</a>
+</article>
+<article class="row" data-category="AI Agents" data-repo="mvanhorn/last30days-skill" data-search="mvanhorn/last30days-skill an agent skill that researches any topic across reddit, x, youtube, hacker news, polymarket and the web — last 30 days only, scored by engagement and real-money odds, synthesized into one grounded brief nov 29 november 2026 ai agents ">
+  <time>Nov 29</time>
+  <button class="star" type="button" aria-label="Save mvanhorn/last30days-skill" aria-pressed="false">☆</button>
+  <div class="repo"><a href="https://github.com/mvanhorn/last30days-skill">mvanhorn/last30days-skill</a><span class="tag">AI Agents</span></div>
+  <p class="description">An agent skill that researches any topic across Reddit, X, YouTube, Hacker News, Polymarket and the web — last 30 days only, scored by engagement and real-money odds, synthesized into one grounded brief</p>
+  <a class="post" href="https://www.instagram.com/reel/DgVT66pJVkI/">Instagram ↗</a>
+</article>
+<article class="row" data-category="AI Agents" data-repo="heydamir/unslop" data-search="heydamir/unslop a skill for claude code, codex and google antigravity that audits ai-looking interfaces and fixes the tells — purple gradients, glows, emoji labels, shouty copy — pass by pass nov 28 november 2026 ai agents ">
+  <time>Nov 28</time>
+  <button class="star" type="button" aria-label="Save heydamir/unslop" aria-pressed="false">☆</button>
+  <div class="repo"><a href="https://github.com/heydamir/unslop">heydamir/unslop</a><span class="tag">AI Agents</span></div>
+  <p class="description">A skill for Claude Code, Codex and Google Antigravity that audits AI-looking interfaces and fixes the tells — purple gradients, glows, emoji labels, shouty copy — pass by pass</p>
+  <a class="post" href="https://www.instagram.com/reel/DgS5J5TuU5K/">Instagram ↗</a>
+</article>
+<article class="row" data-category="AI Agents" data-repo="pingdotgg/t3code" data-search="pingdotgg/t3code the open-source control plane for coding agents — run claude code, codex, cursor and more on your machine and drive them from any computer or phone nov 27 november 2026 ai agents ">
+  <time>Nov 27</time>
+  <button class="star" type="button" aria-label="Save pingdotgg/t3code" aria-pressed="false">☆</button>
+  <div class="repo"><a href="https://github.com/pingdotgg/t3code">pingdotgg/t3code</a><span class="tag">AI Agents</span></div>
+  <p class="description">The open-source control plane for coding agents — run Claude Code, Codex, Cursor and more on your machine and drive them from any computer or phone</p>
+  <a class="post" href="https://www.instagram.com/reel/DgP85JpsIUD/">Instagram ↗</a>
+</article>
+<article class="row" data-category="Rust &amp; Systems" data-repo="Zagitta/gpu-unlock" data-search="zagitta/gpu-unlock removes the half-speed cap nvidia puts on geforce tensor cores — up to 2× fp16/bf16/tf32 throughput for local ai, removed at boot on linux nov 26 november 2026 rust &amp; systems ">
+  <time>Nov 26</time>
+  <button class="star" type="button" aria-label="Save Zagitta/gpu-unlock" aria-pressed="false">☆</button>
+  <div class="repo"><a href="https://github.com/Zagitta/gpu-unlock">Zagitta/gpu-unlock</a><span class="tag">Rust &amp; Systems</span></div>
+  <p class="description">Removes the half-speed cap NVIDIA puts on GeForce tensor cores — up to 2× FP16/BF16/TF32 throughput for local AI, removed at boot on Linux</p>
+  <a class="post" href="https://www.instagram.com/reel/DgNc-_9uh3g/">Instagram ↗</a>
+</article>
+<article class="row" data-category="AI Agents" data-repo="obra/superpowers" data-search="obra/superpowers a complete development methodology for coding agents — composable skills that make your agent brainstorm a spec, write a plan, then build it with subagents and test-driven development nov 25 november 2026 ai agents ">
+  <time>Nov 25</time>
+  <button class="star" type="button" aria-label="Save obra/superpowers" aria-pressed="false">☆</button>
+  <div class="repo"><a href="https://github.com/obra/superpowers">obra/superpowers</a><span class="tag">AI Agents</span></div>
+  <p class="description">A complete development methodology for coding agents — composable skills that make your agent brainstorm a spec, write a plan, then build it with subagents and test-driven development</p>
+  <a class="post" href="https://www.instagram.com/reel/DgLBo4IATYO/">Instagram ↗</a>
+</article>
+<article class="row" data-category="AI Agents" data-repo="elie222/rakazo" data-search="elie222/rakazo persistent ai teammates that live on your own machine — each bot gets its own memory, routines and a sandboxed computer nov 24 november 2026 ai agents ">
+  <time>Nov 24</time>
+  <button class="star" type="button" aria-label="Save elie222/rakazo" aria-pressed="false">☆</button>
+  <div class="repo"><a href="https://github.com/elie222/rakazo">elie222/rakazo</a><span class="tag">AI Agents</span></div>
+  <p class="description">Persistent AI teammates that live on your own machine — each bot gets its own memory, routines and a sandboxed computer</p>
+  <a class="post" href="https://instagram.com/stories/tl.repo.daily/4037645489088147604">Instagram ↗</a>
+</article>
+<article class="row" data-category="AI Agents" data-repo="HKUDS/CLI-Anything" data-search="hkuds/cli-anything generates a command line interface for the apps your agent can&#x27;t drive — 70+ harnesses (blender, gimp, libreoffice, obs, even comfyui) in one hub nov 23 november 2026 ai agents ">
+  <time>Nov 23</time>
+  <button class="star" type="button" aria-label="Save HKUDS/CLI-Anything" aria-pressed="false">☆</button>
+  <div class="repo"><a href="https://github.com/HKUDS/CLI-Anything">HKUDS/CLI-Anything</a><span class="tag">AI Agents</span></div>
+  <p class="description">Generates a command line interface for the apps your agent can&#x27;t drive — 70+ harnesses (Blender, GIMP, LibreOffice, OBS, even ComfyUI) in one hub</p>
+  <a class="post" href="https://www.instagram.com/reel/DgF6iXTuZLH/">Instagram ↗</a>
+</article>
+<article class="row" data-category="Dev Tools" data-repo="vladkens/twscrape" data-search="vladkens/twscrape a python library and cli for scraping x/twitter — multi-account rotation and built-in rate-limit handling, no official api needed nov 22 november 2026 dev tools ">
+  <time>Nov 22</time>
+  <button class="star" type="button" aria-label="Save vladkens/twscrape" aria-pressed="false">☆</button>
+  <div class="repo"><a href="https://github.com/vladkens/twscrape">vladkens/twscrape</a><span class="tag">Dev Tools</span></div>
+  <p class="description">A Python library and CLI for scraping X/Twitter — multi-account rotation and built-in rate-limit handling, no official API needed</p>
+  <a class="post" href="https://instagram.com/stories/tl.repo.daily/4036113895596653656">Instagram ↗</a>
+</article>
+<article class="row" data-category="AI Agents" data-repo="0xMassi/webclaw" data-search="0xmassi/webclaw a fast local-first web content extractor for llms — turns pages into clean markdown or json (cli, rest api, mcp server) nov 21 november 2026 ai agents ">
+  <time>Nov 21</time>
+  <button class="star" type="button" aria-label="Save 0xMassi/webclaw" aria-pressed="false">☆</button>
+  <div class="repo"><a href="https://github.com/0xMassi/webclaw">0xMassi/webclaw</a><span class="tag">AI Agents</span></div>
+  <p class="description">A fast local-first web content extractor for LLMs — turns pages into clean Markdown or JSON (CLI, REST API, MCP server)</p>
+  <a class="post" href="https://instagram.com/stories/tl.repo.daily/4035631790223706520">Instagram ↗</a>
+</article>
+<article class="row" data-category="Privacy &amp; Media" data-repo="betterleaks/betterleaks" data-search="betterleaks/betterleaks a secrets scanner that checks if leaked credentials are still live — and can revoke them nov 20 november 2026 privacy &amp; media ">
+  <time>Nov 20</time>
+  <button class="star" type="button" aria-label="Save betterleaks/betterleaks" aria-pressed="false">☆</button>
+  <div class="repo"><a href="https://github.com/betterleaks/betterleaks">betterleaks/betterleaks</a><span class="tag">Privacy &amp; Media</span></div>
+  <p class="description">A secrets scanner that checks if leaked credentials are still live — and can revoke them</p>
+  <a class="post" href="https://instagram.com/stories/tl.repo.daily/4034926717403284979">Instagram ↗</a>
+</article>
+<article class="row" data-category="AI Agents" data-repo="persiyanov/herdr-reviewr" data-search="persiyanov/herdr-reviewr review your agent&#x27;s diff in a real terminal pane — comments flow straight back to it nov 20 november 2026 ai agents ">
+  <time>Nov 20</time>
+  <button class="star" type="button" aria-label="Save persiyanov/herdr-reviewr" aria-pressed="false">☆</button>
+  <div class="repo"><a href="https://github.com/persiyanov/herdr-reviewr">persiyanov/herdr-reviewr</a><span class="tag">AI Agents</span></div>
+  <p class="description">Review your agent&#x27;s diff in a real terminal pane — comments flow straight back to it</p>
+  <a class="post" href="https://instagram.com/stories/tl.repo.daily/4034579228527645253">Instagram ↗</a>
+</article>
+<article class="row" data-category="Dev Tools" data-repo="coldteadotai/pr-lens" data-search="coldteadotai/pr-lens a map of your pull request — the modules it reaches, and what runs between them nov 18 november 2026 dev tools ">
+  <time>Nov 18</time>
+  <button class="star" type="button" aria-label="Save coldteadotai/pr-lens" aria-pressed="false">☆</button>
+  <div class="repo"><a href="https://github.com/coldteadotai/pr-lens">coldteadotai/pr-lens</a><span class="tag">Dev Tools</span></div>
+  <p class="description">A map of your pull request — the modules it reaches, and what runs between them</p>
+  <a class="post" href="https://www.instagram.com/p/Df5Ux8gAs6H/">Instagram ↗</a>
+</article>
+<article class="row" data-category="Dev Tools" data-repo="afnanenayet/diffsitter" data-search="afnanenayet/diffsitter a syntax-tree diff that shows the logic, not the layout nov 17 november 2026 dev tools ">
+  <time>Nov 17</time>
+  <button class="star" type="button" aria-label="Save afnanenayet/diffsitter" aria-pressed="false">☆</button>
+  <div class="repo"><a href="https://github.com/afnanenayet/diffsitter">afnanenayet/diffsitter</a><span class="tag">Dev Tools</span></div>
+  <p class="description">A syntax-tree diff that shows the logic, not the layout</p>
+  <a class="post" href="https://www.instagram.com/p/Df2cBo1CY_6/">Instagram ↗</a>
+</article>
+<article class="row" data-category="Dev Tools" data-repo="dandavison/delta" data-search="dandavison/delta a git diff pager that shows the change, not the noise nov 16 november 2026 dev tools ">
+  <time>Nov 16</time>
+  <button class="star" type="button" aria-label="Save dandavison/delta" aria-pressed="false">☆</button>
+  <div class="repo"><a href="https://github.com/dandavison/delta">dandavison/delta</a><span class="tag">Dev Tools</span></div>
+  <p class="description">A git diff pager that shows the change, not the noise</p>
+  <a class="post" href="https://www.instagram.com/p/Df0DR9YjCuW/">Instagram ↗</a>
+</article>
+<article class="row" data-category="Rust &amp; Systems" data-repo="ruvnet/RuView" data-search="ruvnet/ruview spatial sensing from wi-fi signals — presence and motion, no cameras nov 15 november 2026 rust &amp; systems ">
+  <time>Nov 15</time>
+  <button class="star" type="button" aria-label="Save ruvnet/RuView" aria-pressed="false">☆</button>
+  <div class="repo"><a href="https://github.com/ruvnet/RuView">ruvnet/RuView</a><span class="tag">Rust &amp; Systems</span></div>
+  <p class="description">Spatial sensing from Wi-Fi signals — presence and motion, no cameras</p>
+  <a class="post" href="https://www.instagram.com/p/DfxJLLrDMTs/">Instagram ↗</a>
+</article>
+<article class="row" data-category="AI Agents" data-repo="milind-soni/OpenMausBot" data-search="milind-soni/openmausbot local agent bots (claude code, codex, opencode…) wired to your own machine nov 14 november 2026 ai agents ">
+  <time>Nov 14</time>
+  <button class="star" type="button" aria-label="Save milind-soni/OpenMausBot" aria-pressed="false">☆</button>
+  <div class="repo"><a href="https://github.com/milind-soni/OpenMausBot">milind-soni/OpenMausBot</a><span class="tag">AI Agents</span></div>
+  <p class="description">Local agent bots (Claude Code, Codex, OpenCode…) wired to your own machine</p>
+  <a class="post" href="https://www.instagram.com/p/Dfuy6Ttjva2/">Instagram ↗</a>
+</article>
+<article class="row" data-category="AI Agents" data-repo="homeassistant-ai/ha-mcp" data-search="homeassistant-ai/ha-mcp connects ai models to home assistant — ask your smart home questions in plain language nov 13 november 2026 ai agents ">
+  <time>Nov 13</time>
+  <button class="star" type="button" aria-label="Save homeassistant-ai/ha-mcp" aria-pressed="false">☆</button>
+  <div class="repo"><a href="https://github.com/homeassistant-ai/ha-mcp">homeassistant-ai/ha-mcp</a><span class="tag">AI Agents</span></div>
+  <p class="description">Connects AI models to Home Assistant — ask your smart home questions in plain language</p>
+  <a class="post" href="https://www.instagram.com/p/DfsBO9eDj6q/">Instagram ↗</a>
+</article>
+<article class="row" data-category="AI Agents" data-repo="meta/astryx" data-search="meta/astryx meta&#x27;s design system, so generated pages stay one consistent product nov 12 november 2026 ai agents ">
+  <time>Nov 12</time>
+  <button class="star" type="button" aria-label="Save meta/astryx" aria-pressed="false">☆</button>
+  <div class="repo"><a href="https://github.com/meta/astryx">meta/astryx</a><span class="tag">AI Agents</span></div>
+  <p class="description">Meta&#x27;s design system, so generated pages stay one consistent product</p>
+  <a class="post" href="https://www.instagram.com/p/DfqAEUMjk9Z/">Instagram ↗</a>
+</article>
+<article class="row" data-category="AI Agents" data-repo="anthropics/claude-quickstarts" data-search="anthropics/claude-quickstarts starter templates so day one of a claude app isn&#x27;t spent wiring the same pieces nov 12 november 2026 ai agents ">
+  <time>Nov 12</time>
+  <button class="star" type="button" aria-label="Save anthropics/claude-quickstarts" aria-pressed="false">☆</button>
+  <div class="repo"><a href="https://github.com/anthropics/claude-quickstarts">anthropics/claude-quickstarts</a><span class="tag">AI Agents</span></div>
+  <p class="description">Starter templates so day one of a Claude app isn&#x27;t spent wiring the same pieces</p>
+  <a class="post" href="https://www.instagram.com/p/Dfp_yupDiIt/">Instagram ↗</a>
+</article>
+<article class="row" data-category="AI Agents" data-repo="garrytan/gbrain" data-search="garrytan/gbrain a persistent brain for ai agents — memory that survives between sessions nov 12 november 2026 ai agents ">
+  <time>Nov 12</time>
+  <button class="star" type="button" aria-label="Save garrytan/gbrain" aria-pressed="false">☆</button>
+  <div class="repo"><a href="https://github.com/garrytan/gbrain">garrytan/gbrain</a><span class="tag">AI Agents</span></div>
+  <p class="description">A persistent brain for AI agents — memory that survives between sessions</p>
+  <a class="post" href="https://www.instagram.com/p/Dfp_plbjlrU/">Instagram ↗</a>
+</article>
+<article class="row" data-category="AI Agents" data-repo="vercel-labs/agent-browser" data-search="vercel-labs/agent-browser browser automation for ai agents — open the page, not just the api nov 12 november 2026 ai agents ">
+  <time>Nov 12</time>
+  <button class="star" type="button" aria-label="Save vercel-labs/agent-browser" aria-pressed="false">☆</button>
+  <div class="repo"><a href="https://github.com/vercel-labs/agent-browser">vercel-labs/agent-browser</a><span class="tag">AI Agents</span></div>
+  <p class="description">Browser automation for AI agents — open the page, not just the API</p>
+  <a class="post" href="https://www.instagram.com/p/Dfp_fh0jndb/">Instagram ↗</a>
+</article>
+<article class="row" data-category="Dev Tools" data-repo="gohugoio/hugo" data-search="gohugoio/hugo static site generator — no database, no runtime, just files nov 6 november 2026 dev tools ">
+  <time>Nov 6</time>
+  <button class="star" type="button" aria-label="Save gohugoio/hugo" aria-pressed="false">☆</button>
+  <div class="repo"><a href="https://github.com/gohugoio/hugo">gohugoio/hugo</a><span class="tag">Dev Tools</span></div>
+  <p class="description">Static site generator — no database, no runtime, just files</p>
+  <a class="post" href="https://www.instagram.com/p/DfaBHW1Ca_S/">Instagram ↗</a>
+</article>
+<article class="row" data-category="Self-Hosted" data-repo="miniflux/v2" data-search="miniflux/v2 minimalist self-hosted rss reader — your feed, ranked by you nov 6 november 2026 self-hosted ">
+  <time>Nov 6</time>
+  <button class="star" type="button" aria-label="Save miniflux/v2" aria-pressed="false">☆</button>
+  <div class="repo"><a href="https://github.com/miniflux/v2">miniflux/v2</a><span class="tag">Self-Hosted</span></div>
+  <p class="description">Minimalist self-hosted RSS reader — your feed, ranked by you</p>
+  <a class="post" href="https://www.instagram.com/p/DfaBAhsierA/">Instagram ↗</a>
+</article>
+<article class="row" data-category="Self-Hosted" data-repo="binwiederhier/ntfy" data-search="binwiederhier/ntfy push notifications over plain http — no account, no phone number nov 6 november 2026 self-hosted ">
+  <time>Nov 6</time>
+  <button class="star" type="button" aria-label="Save binwiederhier/ntfy" aria-pressed="false">☆</button>
+  <div class="repo"><a href="https://github.com/binwiederhier/ntfy">binwiederhier/ntfy</a><span class="tag">Self-Hosted</span></div>
+  <p class="description">Push notifications over plain HTTP — no account, no phone number</p>
+  <a class="post" href="https://www.instagram.com/p/DfaA8omiXL8/">Instagram ↗</a>
+</article>
+<article class="row" data-category="Self-Hosted" data-repo="navidrome/navidrome" data-search="navidrome/navidrome self-hosted music server — your library, reachable from your phone nov 6 november 2026 self-hosted ">
+  <time>Nov 6</time>
+  <button class="star" type="button" aria-label="Save navidrome/navidrome" aria-pressed="false">☆</button>
+  <div class="repo"><a href="https://github.com/navidrome/navidrome">navidrome/navidrome</a><span class="tag">Self-Hosted</span></div>
+  <p class="description">Self-hosted music server — your library, reachable from your phone</p>
+  <a class="post" href="https://www.instagram.com/p/DfaA21hidcL/">Instagram ↗</a>
+</article>
+<article class="row" data-category="Self-Hosted" data-repo="go-gitea/gitea" data-search="go-gitea/gitea self-hosted git service — repos, issues, ci and a package registry in one binary nov 6 november 2026 self-hosted ">
+  <time>Nov 6</time>
+  <button class="star" type="button" aria-label="Save go-gitea/gitea" aria-pressed="false">☆</button>
+  <div class="repo"><a href="https://github.com/go-gitea/gitea">go-gitea/gitea</a><span class="tag">Self-Hosted</span></div>
+  <p class="description">Self-hosted Git service — repos, issues, CI and a package registry in one binary</p>
+  <a class="post" href="https://www.instagram.com/p/DfaAB3lCYLo/">Instagram ↗</a>
+</article>
+</section><section class="month" data-month="October 2026">
+<h2>October 2026 <span>— 9 projects</span></h2>
+<article class="row" data-category="Self-Hosted" data-repo="syncthing/syncthing" data-search="syncthing/syncthing peer-to-peer folder sync between your own machines — encrypted, no account in the middle oct 27 october 2026 self-hosted ">
+  <time>Oct 27</time>
+  <button class="star" type="button" aria-label="Save syncthing/syncthing" aria-pressed="false">☆</button>
+  <div class="repo"><a href="https://github.com/syncthing/syncthing">syncthing/syncthing</a><span class="tag">Self-Hosted</span></div>
+  <p class="description">Peer-to-peer folder sync between your own machines — encrypted, no account in the middle</p>
+  <a class="post" href="https://www.instagram.com/p/DfAdJt0AGOH/">Instagram ↗</a>
+</article>
+<article class="row" data-category="Self-Hosted" data-repo="caddyserver/caddy" data-search="caddyserver/caddy web server with automatic tls from a two-line config oct 26 october 2026 self-hosted ">
+  <time>Oct 26</time>
+  <button class="star" type="button" aria-label="Save caddyserver/caddy" aria-pressed="false">☆</button>
+  <div class="repo"><a href="https://github.com/caddyserver/caddy">caddyserver/caddy</a><span class="tag">Self-Hosted</span></div>
+  <p class="description">Web server with automatic TLS from a two-line config</p>
+  <a class="post" href="https://www.instagram.com/p/De-m4lfiRpx/">Instagram ↗</a>
+</article>
+<article class="row" data-category="Dev Tools" data-repo="atuinsh/atuin" data-search="atuinsh/atuin shell history in sqlite, searchable with context, synced encrypted across machines oct 24 october 2026 dev tools ">
+  <time>Oct 24</time>
+  <button class="star" type="button" aria-label="Save atuinsh/atuin" aria-pressed="false">☆</button>
+  <div class="repo"><a href="https://github.com/atuinsh/atuin">atuinsh/atuin</a><span class="tag">Dev Tools</span></div>
+  <p class="description">Shell history in SQLite, searchable with context, synced encrypted across machines</p>
+  <a class="post" href="https://www.instagram.com/p/De4FrLujKo_/">Instagram ↗</a>
+</article>
+<article class="row" data-category="Dev Tools" data-repo="usebruno/bruno" data-search="usebruno/bruno api client that keeps requests as plain files in your repo — reviewable in the same diff oct 23 october 2026 dev tools ">
+  <time>Oct 23</time>
+  <button class="star" type="button" aria-label="Save usebruno/bruno" aria-pressed="false">☆</button>
+  <div class="repo"><a href="https://github.com/usebruno/bruno">usebruno/bruno</a><span class="tag">Dev Tools</span></div>
+  <p class="description">API client that keeps requests as plain files in your repo — reviewable in the same diff</p>
+  <a class="post" href="https://www.instagram.com/p/De1gmU5DDsA/">Instagram ↗</a>
+</article>
+<article class="row" data-category="Rust &amp; Systems" data-repo="ghostty-org/ghostty" data-search="ghostty-org/ghostty gpu-accelerated, platform-native terminal emulator oct 22 october 2026 rust &amp; systems ">
+  <time>Oct 22</time>
+  <button class="star" type="button" aria-label="Save ghostty-org/ghostty" aria-pressed="false">☆</button>
+  <div class="repo"><a href="https://github.com/ghostty-org/ghostty">ghostty-org/ghostty</a><span class="tag">Rust &amp; Systems</span></div>
+  <p class="description">GPU-accelerated, platform-native terminal emulator</p>
+  <a class="post" href="https://www.instagram.com/p/Dey76rsjAak/">Instagram ↗</a>
+</article>
+<article class="row" data-category="Rust &amp; Systems" data-repo="restic/restic" data-search="restic/restic encrypted, deduplicated backups — with a check command that proves the data oct 21 october 2026 rust &amp; systems ">
+  <time>Oct 21</time>
+  <button class="star" type="button" aria-label="Save restic/restic" aria-pressed="false">☆</button>
+  <div class="repo"><a href="https://github.com/restic/restic">restic/restic</a><span class="tag">Rust &amp; Systems</span></div>
+  <p class="description">Encrypted, deduplicated backups — with a check command that proves the data</p>
+  <a class="post" href="https://www.instagram.com/p/DewXFu5IK01/">Instagram ↗</a>
+</article>
+<article class="row" data-category="Self-Hosted" data-repo="actualbudget/actual" data-search="actualbudget/actual local-first envelope budgeting — your budget doesn&#x27;t disappear with a subscription oct 20 october 2026 self-hosted ">
+  <time>Oct 20</time>
+  <button class="star" type="button" aria-label="Save actualbudget/actual" aria-pressed="false">☆</button>
+  <div class="repo"><a href="https://github.com/actualbudget/actual">actualbudget/actual</a><span class="tag">Self-Hosted</span></div>
+  <p class="description">Local-first envelope budgeting — your budget doesn&#x27;t disappear with a subscription</p>
+  <a class="post" href="https://www.instagram.com/p/DeuZR8jGhpW/">Instagram ↗</a>
+</article>
+<article class="row" data-category="Self-Hosted" data-repo="paperless-ngx/paperless-ngx" data-search="paperless-ngx/paperless-ngx document archive with ocr — every scan searchable by what&#x27;s inside it oct 19 october 2026 self-hosted ">
+  <time>Oct 19</time>
+  <button class="star" type="button" aria-label="Save paperless-ngx/paperless-ngx" aria-pressed="false">☆</button>
+  <div class="repo"><a href="https://github.com/paperless-ngx/paperless-ngx">paperless-ngx/paperless-ngx</a><span class="tag">Self-Hosted</span></div>
+  <p class="description">Document archive with OCR — every scan searchable by what&#x27;s inside it</p>
+  <a class="post" href="https://www.instagram.com/p/DerPaKkDH0T/">Instagram ↗</a>
+</article>
+<article class="row" data-category="Self-Hosted" data-repo="dani-garcia/vaultwarden" data-search="dani-garcia/vaultwarden bitwarden-compatible password vault you host yourself oct 19 october 2026 self-hosted ">
+  <time>Oct 19</time>
+  <button class="star" type="button" aria-label="Save dani-garcia/vaultwarden" aria-pressed="false">☆</button>
+  <div class="repo"><a href="https://github.com/dani-garcia/vaultwarden">dani-garcia/vaultwarden</a><span class="tag">Self-Hosted</span></div>
+  <p class="description">Bitwarden-compatible password vault you host yourself</p>
+  <a class="post" href="https://www.instagram.com/p/DerNrugiRSx/">Instagram ↗</a>
+</article>
+</section>
+  <p class="empty" id="empty">No repository matches that filter yet.</p>
+</main>
+<footer><span>Human-curated. One useful repo at a time.</span><span><a href="https://www.instagram.com/tl.repo.daily/">Instagram</a> · <a href="https://github.com/tl-repo-daily/tl.repo.daily">Archive source</a></span></footer>
+</div>
+<script>
+const rows=[...document.querySelectorAll('.row')],sections=[...document.querySelectorAll('.month')],search=document.querySelector('#search'),empty=document.querySelector('#empty');
+let active='',saved=new Set(JSON.parse(localStorage.getItem('tl-repo-saved')||'[]'));
+function paintStars(){for(const r of rows){const on=saved.has(r.dataset.repo),b=r.querySelector('.star');b.textContent=on?'★':'☆';b.classList.toggle('saved',on);b.setAttribute('aria-pressed',on)}document.querySelector('#saved-count').textContent=saved.size}
+function filter(){const q=search.value.trim().toLowerCase();let shown=0;for(const r of rows){const ok=(!q||r.dataset.search.includes(q))&&(!active||(active==='__saved'?saved.has(r.dataset.repo):r.dataset.category===active));r.hidden=!ok;if(ok)shown++}for(const s of sections)s.hidden=![...s.querySelectorAll('.row')].some(r=>!r.hidden);empty.style.display=shown?'none':'block'}
+for(const r of rows)r.querySelector('.star').addEventListener('click',()=>{saved.has(r.dataset.repo)?saved.delete(r.dataset.repo):saved.add(r.dataset.repo);localStorage.setItem('tl-repo-saved',JSON.stringify([...saved]));paintStars();filter()});
+for(const b of document.querySelectorAll('.filter'))b.addEventListener('click',()=>{active=b.dataset.filter;document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x===b));filter()});
+search.addEventListener('input',filter);document.addEventListener('keydown',e=>{if(e.key==='/'&&document.activeElement!==search){e.preventDefault();search.focus()}});
+const theme=document.querySelector('#theme');function setTheme(t){document.documentElement.dataset.theme=t;theme.textContent=t==='dark'?'Dark':'Light';localStorage.setItem('tl-repo-theme',t)}
+setTheme(localStorage.getItem('tl-repo-theme')||'dark');theme.addEventListener('click',()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark'));
+paintStars();filter();
+</script></body></html>
