@@ -10,7 +10,7 @@ This repo is the full archive — every project featured, with its GitHub link a
 
 ### 🔥 Latest 7
 
-[![sleepytoken](https://img.shields.io/static/v1?label=&message=sleepytoken&color=191E23&logo=github&style=for-the-badge)](https://github.com/erkamyaman/sleepytoken) [![ratchet](https://img.shields.io/static/v1?label=&message=ratchet&color=191E23&logo=github&style=for-the-badge)](https://github.com/itsthecsguy/ratchet) [![icon-design](https://img.shields.io/static/v1?label=&message=icon-design&color=191E23&logo=github&style=for-the-badge)](https://github.com/Jaksenc/icon-design) [![safe-anything](https://img.shields.io/static/v1?label=&message=safe-anything&color=191E23&logo=github&style=for-the-badge)](https://github.com/erkamyaman/safe-anything) [![agent-hud-open](https://img.shields.io/static/v1?label=&message=agent-hud-open&color=191E23&logo=github&style=for-the-badge)](https://github.com/jazzenchen/agent-hud-open) [![clipy](https://img.shields.io/static/v1?label=&message=clipy&color=191E23&logo=github&style=for-the-badge)](https://github.com/clipy-recorder/clipy) [![pixelcore](https://img.shields.io/static/v1?label=&message=pixelcore&color=191E23&logo=github&style=for-the-badge)](https://github.com/xikhar/pixelcore)
+[![lot-map](https://img.shields.io/static/v1?label=&message=lot-map&color=191E23&logo=github&style=for-the-badge)](https://github.com/alexeyw/lot-map) [![sleepytoken](https://img.shields.io/static/v1?label=&message=sleepytoken&color=191E23&logo=github&style=for-the-badge)](https://github.com/erkamyaman/sleepytoken) [![ratchet](https://img.shields.io/static/v1?label=&message=ratchet&color=191E23&logo=github&style=for-the-badge)](https://github.com/itsthecsguy/ratchet) [![icon-design](https://img.shields.io/static/v1?label=&message=icon-design&color=191E23&logo=github&style=for-the-badge)](https://github.com/Jaksenc/icon-design) [![safe-anything](https://img.shields.io/static/v1?label=&message=safe-anything&color=191E23&logo=github&style=for-the-badge)](https://github.com/erkamyaman/safe-anything) [![agent-hud-open](https://img.shields.io/static/v1?label=&message=agent-hud-open&color=191E23&logo=github&style=for-the-badge)](https://github.com/jazzenchen/agent-hud-open) [![clipy](https://img.shields.io/static/v1?label=&message=clipy&color=191E23&logo=github&style=for-the-badge)](https://github.com/clipy-recorder/clipy)
 
 ---
 
@@ -18,6 +18,7 @@ This repo is the full archive — every project featured, with its GitHub link a
 
 | Date | Repository | What it is | Post |
 |---|---|---|---|
+| Dec 18 | [alexeyw/lot-map](https://github.com/alexeyw/lot-map) | A live map beside the Claude Code chat: every tool call, hook, skill and subagent lights up its station as a pulse, errors stay red, and background work stays lit until it ends (1,304 stars · 141 forks · MIT) | [Instagram](https://www.instagram.com/reel/DhGBiyiPW2S/) |
 | Dec 17 | [erkamyaman/sleepytoken](https://github.com/erkamyaman/sleepytoken) | Spends leftover coding-agent subscription windows overnight on ideas mined from your notes, sessions and TODOs, with handover, checkpoint commits and a morning report (2,095 stars · 206 forks · MIT) | [Instagram](https://www.instagram.com/reel/DhDgxJqOfaH/) |
 | Dec 16 | [itsthecsguy/ratchet](https://github.com/itsthecsguy/ratchet) | Turns CLAUDE.md, AGENTS.md and SKILL.md guardrails into deterministic hooks that block forbidden agent commands before they run, across 9 coding agents (583 stars · 39 forks · MIT) | [Instagram](https://www.instagram.com/reel/DhBBwtyvTBb/) |
 | Dec 15 | [Jaksenc/icon-design](https://github.com/Jaksenc/icon-design) | One skill makes Claude Code, Codex or Cursor match, fix, audit or draw app icons, checked at UI size on light and dark (864 stars · 50 forks · MIT) | [Instagram](https://www.instagram.com/reel/Dg-e3WpTuz-/) |
@@ -84,4 +85,4 @@ This repo is the full archive — every project featured, with its GitHub link a
 
 ---
 
-*53 projects featured so far. A new one lands every day on [@tl.repo.daily](https://www.instagram.com/tl.repo.daily) and gets added here.*
+*54 projects featured so far. A new one lands every day on [@tl.repo.daily](https://www.instagram.com/tl.repo.daily) and gets added here.*
