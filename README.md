@@ -10,7 +10,7 @@ This repo is the full archive — every project featured, with its GitHub link a
 
 ### 🔥 Latest 7
 
-[![skill-distill](https://img.shields.io/static/v1?label=&message=skill-distill&color=191E23&logo=github&style=for-the-badge)](https://github.com/sybil-solutions/skill-distill) [![walle](https://img.shields.io/static/v1?label=&message=walle&color=191E23&logo=github&style=for-the-badge)](https://github.com/sidharthrajaram/walle) [![lot-map](https://img.shields.io/static/v1?label=&message=lot-map&color=191E23&logo=github&style=for-the-badge)](https://github.com/alexeyw/lot-map) [![sleepytoken](https://img.shields.io/static/v1?label=&message=sleepytoken&color=191E23&logo=github&style=for-the-badge)](https://github.com/erkamyaman/sleepytoken) [![ratchet](https://img.shields.io/static/v1?label=&message=ratchet&color=191E23&logo=github&style=for-the-badge)](https://github.com/itsthecsguy/ratchet) [![icon-design](https://img.shields.io/static/v1?label=&message=icon-design&color=191E23&logo=github&style=for-the-badge)](https://github.com/Jaksenc/icon-design) [![safe-anything](https://img.shields.io/static/v1?label=&message=safe-anything&color=191E23&logo=github&style=for-the-badge)](https://github.com/erkamyaman/safe-anything)
+[![paywall-expert](https://img.shields.io/static/v1?label=&message=paywall-expert&color=191E23&logo=github&style=for-the-badge)](https://github.com/adaptyteam/paywall-expert) [![skill-distill](https://img.shields.io/static/v1?label=&message=skill-distill&color=191E23&logo=github&style=for-the-badge)](https://github.com/sybil-solutions/skill-distill) [![walle](https://img.shields.io/static/v1?label=&message=walle&color=191E23&logo=github&style=for-the-badge)](https://github.com/sidharthrajaram/walle) [![lot-map](https://img.shields.io/static/v1?label=&message=lot-map&color=191E23&logo=github&style=for-the-badge)](https://github.com/alexeyw/lot-map) [![sleepytoken](https://img.shields.io/static/v1?label=&message=sleepytoken&color=191E23&logo=github&style=for-the-badge)](https://github.com/erkamyaman/sleepytoken) [![ratchet](https://img.shields.io/static/v1?label=&message=ratchet&color=191E23&logo=github&style=for-the-badge)](https://github.com/itsthecsguy/ratchet) [![icon-design](https://img.shields.io/static/v1?label=&message=icon-design&color=191E23&logo=github&style=for-the-badge)](https://github.com/Jaksenc/icon-design)
 
 ---
 
@@ -18,6 +18,7 @@ This repo is the full archive — every project featured, with its GitHub link a
 
 | Date | Repository | What it is | Post |
 |---|---|---|---|
+| Dec 30 | [adaptyteam/paywall-expert](https://github.com/adaptyteam/paywall-expert) | A Claude Code skill for paywall and pricing decisions in subscription apps: you feed it a price test and a bundled script judges it on net revenue per user — break-even, sample size, significance — then gives a ship it, hold it, or roll it back verdict with the money behind it (1,274 stars · 77 forks · MIT) | [Instagram](https://www.instagram.com/reel/DhlMyB3uZzi/) |
 | Dec 23 | [sybil-solutions/skill-distill](https://github.com/sybil-solutions/skill-distill) | Distills a good Claude Code / Codex session into a skill a cheaper open-weight model can follow: the teacher writes the skill, tests the student in tmux against the reference, and fixes the first wrong step until it matches (1,631 stars · 167 forks · MIT) | [Instagram](https://www.instagram.com/reel/DhT9ULahwlf/) |
 | Dec 21 | [sidharthrajaram/walle](https://github.com/sidharthrajaram/walle) | Cleans up after Claude Code and Codex: a menu bar GB counter and one-at-a-time review for the snapshots, scratch clones and dead worktrees agents leave behind — tens of GB a week (653 stars · 60 forks · MIT) | [Instagram](https://www.instagram.com/reel/DhNwAnApQNS/) |
 | Dec 18 | [alexeyw/lot-map](https://github.com/alexeyw/lot-map) | A live map beside the Claude Code chat: every tool call, hook, skill and subagent lights up its station as a pulse, errors stay red, and background work stays lit until it ends (1,304 stars · 141 forks · MIT) | [Instagram](https://www.instagram.com/reel/DhGBiyiPW2S/) |
@@ -87,4 +88,4 @@ This repo is the full archive — every project featured, with its GitHub link a
 
 ---
 
-*56 projects featured so far. A new one lands every day on [@tl.repo.daily](https://www.instagram.com/tl.repo.daily) and gets added here.*
+*57 projects featured so far. A new one lands every day on [@tl.repo.daily](https://www.instagram.com/tl.repo.daily) and gets added here.*
